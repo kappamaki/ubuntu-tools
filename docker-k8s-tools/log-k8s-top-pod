@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+set -eu
+
+echo "timestamp,pod,cpu,memory"
+while true
+do
+	kubectl top pod --no-headers $@ | sed -E "s/\s+$//" | sed -E "s/\s+/,/g" | sed "s/^/$(date -Is),/"
+	sleep 3
+done
+

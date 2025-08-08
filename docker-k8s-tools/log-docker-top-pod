@@ -1,0 +1,14 @@
+#!/usr/bin/env bash
+set -eu
+
+echo "timestamp,id,name,cpu_pct,mem_pct,mem_usage,mem_total"
+while true
+do
+	docker container stats  $@ \
+		--format "table {{.ID}},{{.Name}},{{.CPUPerc}},{{.MemPerc}},{{.MemUsage}}" --no-stream \
+		| tail -n +2 \
+		| sed 's/ \/ /,/' \
+		| sed "s/^/$(date -Is),/"
+	sleep 3
+done
+
